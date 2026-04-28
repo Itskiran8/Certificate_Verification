@@ -1,0 +1,129 @@
+
+.certificate{
+
+width:900px;
+margin:auto;
+margin-top: 20px;
+padding:50px;
+
+border:12px solid #1b3c73;
+
+background:white;
+
+text-align:center;
+
+font-family: "Times New Roman", serif;
+
+box-shadow:0 0 20px rgba(0,0,0,0.3);
+
+}
+
+.organization{
+
+font-size:32px;
+
+color:#1b3c73;
+
+margin-bottom:10px;
+
+font-weight:bold;
+
+}
+
+.title{
+
+font-size:28px;
+
+margin:10px 0;
+
+color:#333;
+
+}
+
+.text{
+
+font-size:18px;
+
+margin:8px 0;
+
+}
+
+.name{
+
+font-size:36px;
+
+color:#c0392b;
+
+font-weight:bold;
+
+margin:15px 0;
+
+}
+
+.event{
+
+font-size:26px;
+
+color:#1b3c73;
+
+margin:10px 0;
+
+}
+
+.issue{
+
+margin-top:15px;
+
+font-size:16px;
+
+}
+
+.id{
+
+margin-top:10px;
+
+font-size:14px;
+
+color:#555;
+
+}
+
+.footer{
+
+display:flex;
+
+justify-content:space-between;
+
+margin-top:50px;
+
+padding:0 80px;
+
+}
+
+
+.button-container {
+  text-align: center;
+}
+
+.download-btn{
+
+margin-top:40px;
+margin-bottom: 40px;
+
+padding:12px 25px;
+
+background:#1b3c73;
+
+color:white;
+
+border:none;
+
+border-radius:6px;
+
+cursor:pointer;
+
+font-size:16px;
+
+
+}
+
