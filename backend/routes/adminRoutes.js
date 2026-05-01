@@ -20,4 +20,14 @@ router.post("/login", async (req, res) => {
   });
 });
 
+// remove
+
+
+const { getAdminStats } = require("../controllers/adminController");
+
+router.get("/stats", getAdminStats);
+
+module.exports = router;
+// 
+
 module.exports = router;

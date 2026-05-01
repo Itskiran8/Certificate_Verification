@@ -27,3 +27,14 @@ process.env.JWT_SECRET,
 res.json({token});
 
 }
+// required to remove
+const User = require("../models/Admin");
+const Certificate = require("../models/Certificate");
+
+exports.getAdminStats = async (req, res) => {
+  const totalUsers = await User.countDocuments();
+  const totalCertificates = await Certificate.countDocuments();
+
+  res.json({ totalUsers, totalCertificates });
+};
+// 

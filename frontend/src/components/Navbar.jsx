@@ -26,6 +26,10 @@ CertVerify
 <Link to="/adminlogin">AdminLogin</Link>
 </li>
 
+<li>
+<Link to="/userlogin">UserLogin</Link>
+</li>
+
 </ul>
 
 </nav>

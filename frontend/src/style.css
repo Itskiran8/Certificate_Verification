@@ -14,6 +14,7 @@ align-items:center;
 padding:15px 60px;
 background:#0c3b5d;
 color:white;
+
 }
 
 .logo{
@@ -374,3 +375,89 @@ td {
 .auth-box button:hover {
   background: #1e3c72;
 }
+
+
+
+
+
+
+
+
+/* Required to remove */
+
+/* ADMIN PAGE */
+
+.dashboard-container {
+    display: flex;
+    height: 100vh;
+    font-family: Arial;
+    
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background: #1e1e2f;
+    color: white;
+    padding: 20px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    padding: 10px;
+    cursor: pointer;
+}
+
+/* Main */
+.main {
+    flex: 1;
+    padding: 20px;
+    background: #f4f4f4;
+    
+}
+
+.admin-container{
+    margin-top: 30px;
+}
+
+/* Table */
+.table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    
+}
+
+.table th, .table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+/* Button */
+.deleteBtn {
+    background: red;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+input {
+    padding: 10px;
+    width: 300px;
+    margin-right: 10px;
+}
+
+button {
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+.resultBox {
+    margin-top: 20px;
+}
+/*  */

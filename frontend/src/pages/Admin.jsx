@@ -58,8 +58,8 @@ function Admin() {
   };
 
   return (
-    <div className="admin-container">
-      <h1>Admin Dashboard</h1>
+    <div className="admin-container ">
+    
 
       <div className="table-wrapper">
         <table>

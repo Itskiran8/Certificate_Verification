@@ -1,86 +1,202 @@
+import { useEffect, useState } from "react";
+
 import axios from "axios";
-import {useEffect,useState} from "react";
 
-function AdminDashboard(){
+import { useNavigate } from "react-router-dom";
 
-const[data,setData]=useState([]);
+import "../style.css";
 
-useEffect(()=>{
+function AdminDashboard() {
 
-fetchData();
+    const navigate = useNavigate();
 
-},[]);
+    const [users, setUsers] = useState([]);
 
-const fetchData=async()=>{
+    // ADMIN DATA
+    const admin =
+        JSON.parse(
+            localStorage.getItem("admin")
+        ) || {};
 
-const res = await axios.get(
-"http://localhost:5000/api/certificates"
-);
 
-setData(res.data);
 
-};
+    useEffect(() => {
 
-const deleteCert=async(id)=>{
+        fetchUsers();
 
-await axios.delete(
-`http://localhost:5000/api/certificates/${id}`
-);
+    }, []);
 
-fetchData();
 
-};
 
-return(
 
-<div>
+    const fetchUsers = async () => {
 
-<h1>Admin Dashboard</h1>
+        try {
 
-<table>
+            const res = await axios.get(
 
-<thead>
+                "http://localhost:5000/api/admin/users",
 
-<tr>
-<th>Name</th>
-<th>Domain</th>
-<th>Action</th>
-</tr>
+                {
+                    headers: {
+                        Authorization:
+                            localStorage.getItem("token") || ""
+                    }
+                }
 
-</thead>
+            );
 
-<tbody>
+            setUsers(res.data);
 
-{data.map((item)=>(
+        } catch (err) {
 
-<tr key={item._id}>
+            console.log(
+                "API error:",
+                err
+            );
+        }
+    };
 
-<td>{item.studentName}</td>
 
-<td>{item.domain}</td>
 
-<td>
 
-<button
-onClick={()=>deleteCert(item._id)}
->
-Delete
-</button>
+    const deleteUser = async (id) => {
 
-</td>
+        await axios.delete(
 
-</tr>
+            `http://localhost:5000/api/admin/user/${id}`,
 
-))}
+            {
+                headers: {
+                    Authorization:
+                        localStorage.getItem("token")
+                }
+            }
 
-</tbody>
+        );
 
-</table>
+        fetchUsers();
+    };
 
-</div>
 
-)
 
+
+    const logout = () => {
+
+        localStorage.removeItem("admin");
+
+        localStorage.removeItem("token");
+
+        navigate("/adminlogin");
+    };
+
+
+
+
+    return (
+
+        <div className="dashboard-container">
+
+            {/* Sidebar */}
+
+            <div className="sidebar">
+
+                <h2>
+                    Admin Panel
+                </h2>
+
+                <ul>
+
+                    <li
+                        onClick={() =>
+                            navigate("/admindashboard")
+                        }
+                    >
+                        Dashboard
+                    </li>
+
+                    <li
+                        onClick={() =>
+                            navigate("/users")
+                        }
+                    >
+                        Users
+                    </li>
+
+                    <li
+                        onClick={() =>
+                            navigate("/admin")
+                        }
+                    >
+                        Certificates
+                    </li>
+
+                    <li onClick={logout}>
+                        Logout
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+
+            {/* Main Content */}
+
+            <div className="main">
+
+                <h1>
+                    Welcome
+                    {" "}
+                    {admin?.username}
+                    👋
+                </h1>
+
+                <p
+                    style={{
+                        marginTop: "10px",
+                        color: "#555"
+                    }}
+                >
+
+                    Manage users and certificates here.
+
+                </p>
+
+
+
+                <div
+                    style={{
+                        marginTop: "30px",
+                        background: "white",
+                        padding: "20px",
+                        borderRadius: "10px",
+                        boxShadow:
+                            "0 5px 15px rgba(0,0,0,0.1)"
+                    }}
+                >
+
+                    <h3>
+                        Admin Information
+                    </h3>
+
+                    <p>
+
+                       <p>
+   <strong>Username:</strong>
+   {" "}
+   {admin.username}
+</p>
+
+                    </p>
+
+                   
+                </div>
+
+            </div>
+
+        </div>
+    );
 }
 
-export default AdminDashboard
+export default AdminDashboard;
